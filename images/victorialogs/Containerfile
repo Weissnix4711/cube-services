@@ -1,0 +1,10 @@
+ARG UPSTREAM_VERSION=v1.55.0
+FROM docker.io/victoriametrics/victoria-logs:${UPSTREAM_VERSION}
+
+ENTRYPOINT ["/victoria-logs-prod"]
+CMD ["-storageDataPath=/victoria-logs-data", "-journald.streamFields=_HOSTNAME,_SYSTEMD_UNIT,_SYSTEMD_USER_UNIT"]
+
+LABEL org.opencontainers.image.title="CubeServices VictoriaLogs" \
+      org.opencontainers.image.description="VictoriaLogs single-node log database" \
+      org.opencontainers.image.source="https://git.thomasaldrian.net/thomasj/cube-services" \
+      org.opencontainers.image.authors="Thomas Aldrian <aldrian.thom@proton.me>"

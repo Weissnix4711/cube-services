@@ -1,0 +1,11 @@
+scrape_configs:
+  - job_name: victoriametrics
+    static_configs:
+      - targets:
+          - localhost:8428
+  - job_name: proxmox
+    static_configs:
+      - targets:
+          - 10.10.10.1:9100
+        labels:
+          host: pve

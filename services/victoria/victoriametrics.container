@@ -1,0 +1,17 @@
+[Unit]
+Requires=podman-user-wait-remote-fs.service
+After=podman-user-wait-remote-fs.service
+Description=VictoriaMetrics time series database
+
+[Container]
+Image=ghcr.io/weissnix4711/victoriametrics:latest
+AutoUpdate=registry
+Network=web.network
+PublishPort=10.10.10.52:8428:8428
+Volume=/var/mnt/apps/data/victoriametrics:/victoria-metrics-data
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,17 @@
+[Unit]
+Requires=podman-user-wait-remote-fs.service
+After=podman-user-wait-remote-fs.service
+Description=VictoriaLogs log database
+
+[Container]
+Image=ghcr.io/weissnix4711/victorialogs:latest
+AutoUpdate=registry
+Network=web.network
+PublishPort=10.10.10.52:9428:9428
+Volume=/var/mnt/apps/data/victorialogs:/victoria-logs-data
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
