@@ -1,4 +1,4 @@
-ARG UPSTREAM_VERSION=v1.55.0
+ARG UPSTREAM_VERSION=v1.56.0
 FROM docker.io/victoriametrics/victoria-logs:${UPSTREAM_VERSION}
 
 ENTRYPOINT ["/victoria-logs-prod"]
