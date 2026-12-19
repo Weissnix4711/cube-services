@@ -16,6 +16,8 @@ Environment=POSTGRES_USER=postgres
 Environment=POSTGRES_DB=immich
 Secret=immich-db-password,type=env,target=POSTGRES_PASSWORD
 Environment=POSTGRES_INITDB_ARGS=--data-checksums
+# NFS is mounted hard so shush
+Environment=IGNORE_DATABASE_FSTYPE=true
 # Healthcheck
 Notify=healthy
 # HEALTHCHECK directive ignored in OCI images so we must define here
