@@ -9,13 +9,14 @@ Requires=podman-user-wait-remote-fs.service
 After=podman-user-wait-remote-fs.service
 
 [Container]
-Image=ghcr.io/immich-app/immich-server:v3.4.3
+Image=ghcr.io/immich-app/immich-server:v4.0.0
 AutoUpdate=registry
 Pod=immich.pod
 User=3000
 Group=3000
 Volume=/var/mnt/apps/data/immich/data:/data
 Volume=/etc/localtime:/etc/localtime:ro
+Volume=immich-cache.volume:/cache
 # TODO vaapi
 # AddDevice=/dev/dri
 # Healthcheck
