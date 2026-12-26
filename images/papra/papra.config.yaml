@@ -1,0 +1,1066 @@
+# papra.config.yaml: full reference for Papra 26.8.0
+# https://docs.papra.app/self-hosting/configuration/
+
+# The application version, used for display in the about page. Set by
+# dockerfile build args during release builds.
+# Env: PAPRA_VERSION
+# NOTE: the Docker image sets this.
+# A value here overrides that, so leave it commented unless you mean to.
+# version: "dev"
+
+# The git commit hash, used for display in the about page. Set by dockerfile
+# build args during release builds.
+# Env: GIT_COMMIT
+# NOTE: the Docker image sets this.
+# A value here overrides that, so leave it commented unless you mean to.
+# gitCommitSha: "unknown"
+
+# The git commit date (ISO 8601 format), used for display in the about page.
+# Set by dockerfile build args during release builds.
+# Env: BUILD_DATE
+# NOTE: the Docker image sets this.
+# A value here overrides that, so leave it commented unless you mean to.
+# gitCommitDate: "unknown"
+
+# The process mode: "all" runs both web and worker, "web" runs only the API
+# server, "worker" runs only background tasks
+# Env: PROCESS_MODE
+# processMode: "all"
+
+# The base URL of the application. Will override the client baseUrl and server
+# baseUrl when set. Use this one over the client and server baseUrl when the
+# server is serving the client assets (like in docker).
+# Env: APP_BASE_URL
+# Default: (unset)
+appBaseUrl: "https://docs.thomasaldrian.net"
+
+# client:
+  # The URL of the client, when using docker, prefer using the `APP_BASE_URL`
+  # environment variable instead.
+  # Env: CLIENT_BASE_URL
+  # NOTE: the Docker image sets this to http://localhost:1221 (unused once appBaseUrl is set).
+  # A value here overrides that, so leave it commented unless you mean to.
+  # baseUrl: "http://localhost:3000"
+
+# server:
+  # The base URL of the server, when using docker, prefer using the
+  # `APP_BASE_URL` environment variable instead.
+  # Env: SERVER_BASE_URL
+  # baseUrl: "http://localhost:1221"
+
+  # A comma separated list of origins that are trusted to make requests to the
+  # server. The client baseUrl (CLIENT_BASE_URL) is automatically added by
+  # default, no need to add it to the list.
+  # Env: TRUSTED_ORIGINS
+  # trustedOrigins: []
+
+  # A comma separated list of app schemes that are trusted for authentication.
+  # For example: "papra://,exp://". Note, setting this value will override the
+  # default schemes, so make sure to include them if needed.
+  # Env: TRUSTED_APP_SCHEMES
+  # trustedAppSchemes: ["papra://","exp://","papra-dev://"]
+
+  # The port to listen on when using node server
+  # Env: PORT
+  # port: 1221
+
+  # The hostname to bind to when using node server
+  # Env: SERVER_HOSTNAME
+  # hostname: "0.0.0.0"
+
+  # The maximum time in milliseconds for a route to complete before timing out
+  # Env: SERVER_API_ROUTES_TIMEOUT_MS
+  # defaultRouteTimeoutMs: 20000
+
+  # The CORS origin for the api server
+  # Env: SERVER_CORS_ORIGINS
+  # corsOrigins: ["http://localhost:3000"]
+
+  # Whether to serve the public directory (default as true when using docker)
+  # Env: SERVER_SERVE_PUBLIC_DIR
+  # NOTE: the Docker image sets this to true.
+  # A value here overrides that, so leave it commented unless you mean to.
+  # servePublicDir: false
+
+# database:
+  # The URL of the database (default as "file:./app-data/db/db.sqlite" when
+  # using docker)
+  # Env: DATABASE_URL
+  # NOTE: the Docker image sets this to file:./app-data/db/db.sqlite.
+  # A value here overrides that, so leave it commented unless you mean to.
+  # url: "file:./db.sqlite"
+
+  # The auth token for the database
+  # Env: DATABASE_AUTH_TOKEN
+  # Default: (unset)
+  # authToken:
+
+  # The encryption key for the database. If not provided, the database will
+  # not be encrypted at rest. Use with caution as if lost, the data will be
+  # unrecoverable.
+  # Env: DATABASE_ENCRYPTION_KEY
+  # Default: (unset)
+  # encryptionKey:
+
+documents:
+  # The retention period in days for deleted documents
+  # Env: DOCUMENTS_DELETED_DOCUMENTS_RETENTION_DAYS
+  # deletedDocumentsRetentionDays: 30
+
+  # The languages codes to use for OCR, multiple languages can be specified by
+  # separating them with a comma. See
+  # https://tesseract-ocr.github.io/tessdoc/Data-Files#data-files-for-version-400-november-29-2016
+  # Env: DOCUMENTS_OCR_LANGUAGES
+  # Default: ["eng"]
+  ocrLanguages: "eng,deu"
+
+  # Whether to allow reprocessing existing documents using the current
+  # instance configuration
+  # Env: DOCUMENT_REPROCESSING_ENABLED
+  # isReprocessingEnabled: true
+
+  # The rate limit for document reprocessing requests per organization, e.g.
+  # "10/h" or "2/5m"
+  # Env: DOCUMENT_REPROCESSING_RATE_LIMIT
+  # reprocessingRateLimit: "100/h"
+
+  # Whether to enable content extraction (OCR and text extraction) for
+  # uploaded documents
+  # Env: DOCUMENTS_CONTENT_EXTRACTION_ENABLED
+  # isContentExtractionEnabled: true
+
+documentsStorage:
+  # The driver to use for storage, values can be one of: `filesystem`, `s3`,
+  # `in-memory`, `azure-blob`
+  # Env: DOCUMENT_STORAGE_DRIVER
+  # driver: "filesystem"
+
+  # The maximum size in bytes for an uploaded file. Set to 0 to disable the
+  # limit and allow uploading documents of any size.
+  # Env: DOCUMENT_STORAGE_MAX_UPLOAD_SIZE
+  # Default: 26214400
+  maxUploadSize: 209715200
+
+  # drivers:
+    # filesystem:
+      # The root directory in which files are stored
+      # Env: DOCUMENT_STORAGE_FILESYSTEM_ROOT
+      # NOTE: the Docker image sets this to ./app-data/documents.
+      # A value here overrides that, so leave it commented unless you mean to.
+      # root: "./local-documents"
+
+    # s3:
+      # The AWS access key ID for S3
+      # Env: DOCUMENT_STORAGE_S3_ACCESS_KEY_ID
+      # accessKeyId: ""
+
+      # The AWS secret access key for S3
+      # Env: DOCUMENT_STORAGE_S3_SECRET_ACCESS_KEY
+      # secretAccessKey: ""
+
+      # The S3 bucket name
+      # Env: DOCUMENT_STORAGE_S3_BUCKET_NAME
+      # bucketName: ""
+
+      # The AWS region for S3
+      # Env: DOCUMENT_STORAGE_S3_REGION
+      # region: "auto"
+
+      # The S3 endpoint
+      # Env: DOCUMENT_STORAGE_S3_ENDPOINT
+      # Default: (unset)
+      # endpoint:
+
+      # Whether to force path style URLs for S3
+      # Env: DOCUMENT_STORAGE_S3_FORCE_PATH_STYLE
+      # forcePathStyle: false
+
+    # azureBlob:
+      # The Azure Blob Storage connection string; when set, account
+      # credentials are ignored
+      # Env: DOCUMENT_STORAGE_AZURE_BLOB_CONNECTION_STRING
+      # Default: (unset)
+      # connectionString:
+
+      # The Azure Blob Storage account name
+      # Env: DOCUMENT_STORAGE_AZURE_BLOB_ACCOUNT_NAME
+      # accountName: ""
+
+      # The Azure Blob Storage account key
+      # Env: DOCUMENT_STORAGE_AZURE_BLOB_ACCOUNT_KEY
+      # accountKey: ""
+
+      # The Azure Blob Storage container name
+      # Env: DOCUMENT_STORAGE_AZURE_BLOB_CONTAINER_NAME
+      # containerName: ""
+
+  # encryption:
+    # Whether to enable encryption for documents
+    # Env: DOCUMENT_STORAGE_ENCRYPTION_IS_ENABLED
+    # isEncryptionEnabled: false
+
+    # Key encryption keys (KEKs) used to encrypt the document encryption key
+    # (DEK), as 32-byte hex strings, you can generate one using the command
+    # `openssl rand -hex 32`.
+    #
+    # Formats:
+    # - Single key:
+    # `0deba5534bd70548de92d1fd4ae37cf901cca3dc20589b7e022ddb680c98e50c` (will
+    # be assigned version `1`)
+    # - Multiple keys: `1:<key1>,2:<key2>`
+    # - The key with the highest version will be used to encrypt new DEKs,
+    # others will be used to decrypt existing DEKs
+    # - Versions must be unique and can be any alphabetically sortable string
+    # - The order of the version:key pair is not important
+    # Env: DOCUMENT_STORAGE_DOCUMENT_KEY_ENCRYPTION_KEYS
+    # Default: (unset)
+    # documentKeyEncryptionKeys:
+
+  pattern:
+    # Synchronize document storage keys with the configured pattern on
+    # subsequent document updates. Requires pattern-based storage. Date and
+    # random expressions are re-evaluated on every update. Existing documents
+    # are not migrated automatically.
+    # Env: DOCUMENT_STORAGE_KEY_SYNC_ENABLED
+    # isStorageKeySyncEnabled: false
+
+    # Whether to use the legacy storage key definition system, which generates
+    # storage keys in the format:
+    # {{organization.id}}/originals/{{document.id}}. When set to true, no
+    # storage key pattern will be used, nor will the incremental suffix or
+    # random suffix fallback mechanisms be enabled, as the storage key will be
+    # generated using the legacy system.
+    # Env: DOCUMENT_STORAGE_USE_LEGACY_STORAGE_KEY_DEFINITION_SYSTEM
+    # Default: true
+    useLegacyStorageKeyDefinitionSystem: false
+
+    # How many incremental suffixes to try when a storage key is already taken
+    # (e.g. file_1.txt, file_2.txt, ...). Set to 0 to skip incremental
+    # suffixes entirely.
+    # Env: DOCUMENT_STORAGE_PATTERN_MAX_INCREMENTAL_SUFFIX_ATTEMPTS
+    # maxIncrementalSuffixAttempts: 9
+
+    # Whether to enable a fallback mechanism that adds a random alphanumeric
+    # 8-character suffix to the storage key if all incremental suffix attempts
+    # are exhausted.
+    # Env: DOCUMENT_STORAGE_PATTERN_ENABLE_RANDOM_SUFFIX_FALLBACK
+    # enableRandomSuffixFallback: true
+
+    # The pattern to use for generating storage keys. This can include
+    # expressions enclosed in double curly braces (e.g. {{document.name}})
+    # that will be evaluated at runtime.
+    # Env: DOCUMENT_STORAGE_KEY_PATTERN
+    # storageKeyPattern: "{{organization.id}}/{{document.name}}"
+
+# documentContentExtraction:
+  # Content extraction strategy, it can be a single strategy name like
+  # `internal`, or a comma-separated list of strategy names, in order of
+  # preference, like `mistral-ocr,internal`. The first strategy that can
+  # extract text from the document will be used, and if a strategy fails
+  # processing a document, the next one will try. Available strategies are:
+  # - `internal`: Uses the internal `lecture` library to extract text from
+  # documents, which support all common document formats and uses Tesseract
+  # for OCR. This strategy is always available, great to use as a fallback
+  # when other strategies fail.
+  # - `mistral-ocr`: Uses the Mistral OCR API to extract text from documents.
+  # This strategy requires a valid Mistral API key.
+  # - `docling`: Uses a Docling server to extract text from documents. This
+  # strategy requires a running [Docling
+  # server](https://github.com/docling-project/docling-serve).
+  # - `azure-di`: Uses the Azure Document Intelligence service to extract text
+  # from documents. This strategy requires a valid Azure Document Intelligence
+  # endpoint and API key.
+  # - `custom-http`: Uses a custom HTTP service to extract text from
+  # documents. This makes a POST request to the configured URL with the
+  # document file, see `CONTENT_EXTRACTION_CUSTOM_HTTP_` environment variables
+  # for configuration.
+  # Env: CONTENT_EXTRACTION_STRATEGY
+  # extractionStrategies: "internal"
+
+  # strategy:
+    # mistralOcr:
+      # The name of the Mistral OCR model to use for text extraction.
+      # Env: MISTRAL_OCR_MODEL_NAME
+      # modelName: "mistral-ocr-latest"
+
+      # The timeout in milliseconds for requests to the Mistral OCR service.
+      # Env: MISTRAL_OCR_REQUEST_TIMEOUT_MS
+      # timeoutMs: 300000
+
+      # The list of mime types that the Mistral OCR strategy will be used for.
+      # If the document mime type is not in this list, the strategy will be
+      # skipped. Comma separated list. Supports wildcards, e.g. "image/*"
+      # matches all image mime types, and "*" matches all formats. Prefix an
+      # entry with "!" to negate it, e.g. "*,!image/png" allows everything
+      # except PNG. Negations always take precedence over allows, even more
+      # specific ones (e.g. "image/png,!image/*" rejects PNG).
+      # Env: MISTRAL_OCR_MIME_TYPES_ALLOW_LIST
+      # mimeTypesAllowList: "application/pdf,image/*"
+
+    # docling:
+      # The base URL of the Docling service.
+      # Env: DOCLING_BASE_URL
+      # baseUrl: "http://localhost:5001"
+
+      # The API key for the Docling service, will be set as `X-API-Key` header
+      # in requests to the Docling service, can be configured on docling side
+      # using the `DOCLING_SERVE_API_KEY` environment variable.
+      # Env: DOCLING_API_KEY
+      # Default: (unset)
+      # apiKey:
+
+      # The timeout in milliseconds for requests to the Docling service.
+      # Env: DOCLING_REQUEST_TIMEOUT_MS
+      # timeoutMs: 300000
+
+      # Conversion options sent with every Docling request, as a JSON object.
+      # For example: `{"ocr_lang":["en","fr"],"force_ocr":true}`. Arrays are
+      # sent as repeated form fields and objects as JSON. Top-level null
+      # values and empty arrays are omitted. The files, to_formats,
+      # image_export_mode, and target fields are managed by Papra and cannot
+      # be set here. See the [Docling
+      # options](https://github.com/docling-project/docling-serve/blob/main/docs/usage.md#common-parameters)
+      # for supported settings.
+      # Env: DOCLING_OPTIONS
+      # options: "{}"
+
+      # The list of mime types that the Docling strategy will be used for. If
+      # the document mime type is not in this list, the strategy will be
+      # skipped. Comma separated list. Supports wildcards, e.g. "image/*"
+      # matches all image mime types, and "*" matches all formats. Prefix an
+      # entry with "!" to negate it, e.g. "*,!image/png" allows everything
+      # except PNG. Negations always take precedence over allows, even more
+      # specific ones (e.g. "image/png,!image/*" rejects PNG).
+      # Env: DOCLING_MIME_TYPES_ALLOW_LIST
+      # mimeTypesAllowList: "*"
+
+    # azureDi:
+      # The endpoint of the Azure Document Intelligence service.
+      # Env: AZURE_DI_ENDPOINT
+      # Default: (unset)
+      # endpoint:
+
+      # The API key for the Azure Document Intelligence service, will be set
+      # as `Ocp-Apim-Subscription-Key` header in requests to the Azure
+      # Document Intelligence service.
+      # Env: AZURE_DI_API_KEY
+      # apiKey: ""
+
+      # The timeout in milliseconds for requests to the Azure Document
+      # Intelligence service.
+      # Env: AZURE_DI_REQUEST_TIMEOUT_MS
+      # timeoutMs: 300000
+
+      # The list of mime types that the Azure Document Inteligence strategy
+      # will be used for. If the document mime type is not in this list, the
+      # strategy will be skipped. Comma separated list. Supports wildcards,
+      # e.g. "image/*" matches all image mime types, and "*" matches all
+      # formats. Prefix an entry with "!" to negate it, e.g. "*,!image/png"
+      # allows everything except PNG. Negations always take precedence over
+      # allows, even more specific ones (e.g. "image/png,!image/*" rejects
+      # PNG).
+      # Env: AZURE_DI_MIME_TYPES_ALLOW_LIST
+      # mimeTypesAllowList: "*"
+
+      # The number of attempts to poll the Azure Document Intelligence service
+      # for the result of a document processing job.
+      # Env: AZURE_DI_POLLING_ATTEMPTS
+      # pollingAttempts: 10
+
+      # The delay in milliseconds between polling attempts to the Azure
+      # Document Intelligence service for the result of a document processing
+      # job.
+      # Env: AZURE_DI_POLLING_DELAY_MS
+      # pollingDelayMs: 2000
+
+    # customHttp:
+      # The URL of the Custom HTTP service.
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_URL
+      # Default: (unset)
+      # url:
+
+      # Custom headers to include in requests to the Custom HTTP service.
+      # Content-type header will be automatically set based on the
+      # uploadFormat, so it should not be included in this list. The headers
+      # should be specified as a JSON object, e.g. `{"Authorization": "Bearer
+      # <token>"}`.
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_HEADERS
+      # headers: "{}"
+
+      # The format in which the document will be uploaded to the Custom HTTP
+      # service. Available formats are:
+      # - `form-data`: The document will be uploaded as a multipart/form-data
+      # request, with the document file in the "file" field.
+      # - `json`: The document will be uploaded as a JSON request, with the
+      # document file base64-encoded: `{ document: { "filename": "file.pdf",
+      # "type": "application/pdf", "content": "<base64-encoded-content>" } }`.
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_UPLOAD_FORMAT
+      # uploadFormat: "form-data"
+
+      # The timeout in milliseconds for requests to the Custom HTTP service.
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_REQUEST_TIMEOUT_MS
+      # requestTimeout: 30000
+
+      # The format in which the response from the Custom HTTP service will be
+      # interpreted. Available formats are:
+      # - `json`: The response will be interpreted as JSON, and the text will
+      # be extracted from the path specified in `jsonResponseTextPath`.
+      # - `text`: The response will be interpreted as plain text, and the
+      # entire response body will be used as the extracted text.
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_RESPONSE_FORMAT
+      # responseFormat: "json"
+
+      #
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_JSON_RESPONSE_TEXT_PATH
+      # jsonResponseTextPath: "text"
+
+      # The list of mime types that the Custom HTTP strategy will be used for.
+      # If the document mime type is not in this list, the strategy will be
+      # skipped. Comma separated list. Supports wildcards, e.g. "image/*"
+      # matches all image mime types, and "*" matches all formats. Prefix an
+      # entry with "!" to negate it, e.g. "*,!image/png" allows everything
+      # except PNG. Negations always take precedence over allows, even more
+      # specific ones (e.g. "image/png,!image/*" rejects PNG).
+      # Env: CONTENT_EXTRACTION_CUSTOM_HTTP_MIME_TYPES_ALLOW_LIST
+      # mimeTypesAllowList: "*"
+
+# documentSearch:
+  # The document search provider to use, values can be one of: `database-fts5`
+  # Env: DOCUMENT_SEARCH_DRIVER
+  # providerName: "database-fts5"
+
+auth:
+  # The secret for the auth, it should be at least 32 characters long, you can
+  # generate a secure one using `openssl rand -hex 48`
+  # Env: AUTH_SECRET
+  # NOTE: supplied by a Podman secret (AUTH_SECRET). Don't put it here.
+  # secret: "papra-default-auth-secret-change-me"
+
+  # Whether registration is enabled
+  # Env: AUTH_IS_REGISTRATION_ENABLED
+  # Default: true
+  isRegistrationEnabled: true
+
+  # Whether password reset is enabled
+  # Env: AUTH_IS_PASSWORD_RESET_ENABLED
+  # isPasswordResetEnabled: true
+
+  # Whether email verification is required
+  # Env: AUTH_IS_EMAIL_VERIFICATION_REQUIRED
+  # isEmailVerificationRequired: false
+
+  # Whether to show Papra legal links on the auth pages (terms of service,
+  # privacy policy), useless for self-hosted instances
+  # Env: AUTH_SHOW_LEGAL_LINKS
+  # showLegalLinksOnAuthPage: false
+
+  # Automatically assign the admin role to the first user who registers. This
+  # is useful for initial setup of self-hosted instances where you need an
+  # admin account to manage the platform.
+  # Env: AUTH_FIRST_USER_AS_ADMIN
+  # firstUserAsAdmin: true
+
+  # The header, or comma separated list of headers, to use to get the real IP
+  # address of the user, use for rate limiting. Make sur to use a
+  # non-spoofable header, one set by your proxy.
+  # - If behind a standard proxy, you might want to set this to
+  # "x-forwarded-for".
+  # - If behind Cloudflare, you might want to set this to "cf-connecting-ip".
+  # Env: AUTH_IP_ADDRESS_HEADERS
+  # ipAddressHeaders: ["x-forwarded-for"]
+
+  # A comma separated list of email domains allowed for registration (e.g.
+  # "foo.com,bar.com"). When empty, no allowlist restriction is applied.
+  # Domains are matched exactly and case-insensitively. Forbidden domains take
+  # precedence over this list.
+  # Env: AUTH_ALLOWED_EMAIL_DOMAINS
+  # allowedEmailDomains: []
+
+  # A comma separated list of email domains that are forbidden for
+  # registration (e.g. "foo.com,bar.com"), if set, it will override the
+  # default forbidden domains.
+  # Env: AUTH_FORBIDDEN_EMAIL_DOMAINS
+  # forbiddenEmailDomains: ["papra.app","papra.email","owlrelay.email","callback.email","clb.email"]
+
+  providers:
+    # The list of custom OAuth providers, as a JSON string, see
+    # https://www.better-auth.com/docs/plugins/generic-oauth#configuration for
+    # more details
+    # Env: AUTH_PROVIDERS_CUSTOMS
+    # NOTE: supplied by a Podman secret (AUTH_PROVIDERS_CUSTOMS). Don't put it here.
+    # Shape of the value:
+    #   customs:
+    #     - providerId: kanidm
+    #       providerName: Kanidm
+    #       type: oidc
+    #       clientId: papra
+    #       clientSecret: "<secret>"
+    #       discoveryUrl: https://idm.example.com/oauth2/openid/papra/.well-known/openid-configuration
+    #       scopes: [openid, profile, email]
+    #       pkce: true
+    # customs: []
+
+    email:
+      # Whether email/password authentication is enabled
+      # Env: AUTH_PROVIDERS_EMAIL_IS_ENABLED
+      # Default: true
+      isEnabled: false
+
+    # github:
+      # Whether Github OAuth is enabled
+      # Env: AUTH_PROVIDERS_GITHUB_IS_ENABLED
+      # isEnabled: false
+
+      # The client id for Github OAuth
+      # Env: AUTH_PROVIDERS_GITHUB_CLIENT_ID
+      # clientId: "set-me"
+
+      # The client secret for Github OAuth
+      # Env: AUTH_PROVIDERS_GITHUB_CLIENT_SECRET
+      # clientSecret: "set-me"
+
+    # google:
+      # Whether Google OAuth is enabled
+      # Env: AUTH_PROVIDERS_GOOGLE_IS_ENABLED
+      # isEnabled: false
+
+      # The client id for Google OAuth
+      # Env: AUTH_PROVIDERS_GOOGLE_CLIENT_ID
+      # clientId: "set-me"
+
+      # The client secret for Google OAuth
+      # Env: AUTH_PROVIDERS_GOOGLE_CLIENT_SECRET
+      # clientSecret: "set-me"
+
+# ingestionFolder:
+  # Whether ingestion folders are enabled
+  # Env: INGESTION_FOLDER_IS_ENABLED
+  # isEnabled: false
+
+  # The root directory in which ingestion folders for each organization are
+  # stored
+  # Env: INGESTION_FOLDER_ROOT_PATH
+  # folderRootPath: "./ingestion"
+
+  # The number of files that can be processed concurrently by the server.
+  # Increasing this can improve processing speed, but it will also increase
+  # CPU and memory usage.
+  # Env: INGESTION_FOLDER_PROCESSING_CONCURRENCY
+  # processingConcurrency: 1
+
+  # The folder to move the file when the ingestion fails, the path is relative
+  # to the organization ingestion folder (<ingestion root>/<organization id>)
+  # Env: INGESTION_FOLDER_ERROR_FOLDER_PATH
+  # errorFolder: "./ingestion-error"
+
+  # Comma separated list of patterns to ignore when watching the ingestion
+  # folder. Note that if you update this variable, it'll override the default
+  # patterns, not merge them. Regarding the format and syntax, please refer to
+  # the [picomatch
+  # documentation](https://github.com/micromatch/picomatch/blob/bf6a33bd3db990edfbfd20b3b160eed926cd07dd/README.md#globbing-features)
+  # Env: INGESTION_FOLDER_IGNORED_PATTERNS
+  # ignoredPatterns: ["**/.DS_Store","**/.env","**/desktop.ini","**/Thumbs.db","**/.git/**","**/.idea/**","**/.vscode/**","**/node_modules/**","**/@eaDir/**","**/*@SynoResource","**/*@SynoEAStream"]
+
+  # watcher:
+    # Whether to use polling for the ingestion folder watcher
+    # Env: INGESTION_FOLDER_WATCHER_USE_POLLING
+    # usePolling: false
+
+    # When polling is used, this is the interval at which the watcher checks
+    # for changes in the ingestion folder (in milliseconds)
+    # Env: INGESTION_FOLDER_WATCHER_POLLING_INTERVAL_MS
+    # pollingInterval: 2000
+
+    # awaitWriteFinish:
+      # The amount of time in milliseconds for a file size to remain constant
+      # before being consumed. This helps to avoid processing files that are
+      # still being written to (e.g., scanners, cameras, network shares,
+      # etc.).
+      # Env: INGESTION_FOLDER_WATCHER_FILE_STABILITY_THRESHOLD_MS
+      # stabilityThreshold: 2000
+
+      # The interval in milliseconds at which the file size is polled while
+      # waiting for write to finish.
+      # Env: INGESTION_FOLDER_WATCHER_FILE_STABILITY_POLL_INTERVAL_MS
+      # pollInterval: 100
+
+  # postProcessing:
+    # The action done on the file after it has been ingested
+    # Env: INGESTION_FOLDER_POST_PROCESSING_STRATEGY
+    # strategy: "delete"
+
+    # The folder to move the file when the post-processing strategy is "move",
+    # the path is relative to the organization ingestion folder (<ingestion
+    # root>/<organization id>)
+    # Env: INGESTION_FOLDER_POST_PROCESSING_MOVE_FOLDER_PATH
+    # moveToFolderPath: "./ingestion-done"
+
+# tasks:
+  # persistence:
+    # The driver to use for the tasks persistence, values can be one of:
+    # `memory`, `libsql`. The `memory` driver keeps queued tasks in the
+    # process only, so any task still queued is lost when the server stops,
+    # including on a restart of a single instance. Use `libsql` for queued
+    # tasks to survive a restart.
+    # Env: TASKS_PERSISTENCE_DRIVER
+    # driverName: "memory"
+
+    # drivers:
+      # libSql:
+        # The URL of the LibSQL database, can be either a file-protocol url
+        # with a local path or a remote LibSQL database URL
+        # Env: TASKS_PERSISTENCE_DRIVERS_LIBSQL_URL
+        # url: "file:./tasks-db.sqlite"
+
+        # The auth token for the LibSQL database
+        # Env: TASKS_PERSISTENCE_DRIVERS_LIBSQL_AUTH_TOKEN
+        # Default: (unset)
+        # authToken:
+
+        # Whether to include the PRAGMA statements when setting up the LibSQL
+        # database schema.
+        # Env: TASKS_PERSISTENCE_DRIVERS_LIBSQL_MIGRATE_WITH_PRAGMA
+        # migrateWithPragma: true
+
+        # The interval at which the task persistence driver polls for new
+        # tasks
+        # Env: TASKS_PERSISTENCE_DRIVERS_LIBSQL_POLL_INTERVAL_MS
+        # pollIntervalMs: 1000
+
+  # worker:
+    # The id of the task worker, used to identify the worker in the Cadence
+    # cluster in case of multiple workers, should be unique per instance
+    # Env: TASKS_WORKER_ID, DYNO, RENDER_SERVICE_ID, FLY_MACHINE_ID
+    # Default: (unset)
+    # id:
+
+  # hardDeleteExpiredDocuments:
+    # The cron schedule for the task to hard delete expired "soft deleted"
+    # documents
+    # Env: DOCUMENTS_HARD_DELETE_EXPIRED_DOCUMENTS_CRON
+    # cron: "0 0 * * *"
+
+    # Whether the task to hard delete expired "soft deleted" documents should
+    # run on startup
+    # Env: DOCUMENTS_HARD_DELETE_EXPIRED_DOCUMENTS_RUN_ON_STARTUP, RUN_SCHEDULED_TASKS_ON_STARTUP_DEFAULT
+    # runOnStartup: true
+
+  # expireInvitations:
+    # The cron schedule for the task to expire invitations
+    # Env: ORGANIZATIONS_EXPIRE_INVITATIONS_CRON
+    # cron: "0 0 * * *"
+
+    # Whether the task to expire invitations should run on startup
+    # Env: ORGANIZATIONS_EXPIRE_INVITATIONS_RUN_ON_STARTUP, RUN_SCHEDULED_TASKS_ON_STARTUP_DEFAULT
+    # runOnStartup: true
+
+  # purgeExpiredOrganizations:
+    # The cron schedule for the task to purge expired soft-deleted
+    # organizations
+    # Env: ORGANIZATIONS_PURGE_EXPIRED_ORGANIZATIONS_CRON
+    # cron: "0 1 * * *"
+
+    # Whether the task to purge expired soft-deleted organizations should run
+    # on startup
+    # Env: ORGANIZATIONS_PURGE_EXPIRED_ORGANIZATIONS_RUN_ON_STARTUP, RUN_SCHEDULED_TASKS_ON_STARTUP_DEFAULT
+    # runOnStartup: true
+
+  # purgeExpiredKvEntries:
+    # The cron schedule for the task to purge expired key-value store entries
+    # (only runs when the configured kv-store driver requires it, e.g. libsql)
+    # Env: KV_STORE_PURGE_EXPIRED_ENTRIES_CRON
+    # cron: "0 2 * * *"
+
+    # Whether the task to purge expired key-value store entries should run on
+    # startup
+    # Env: KV_STORE_PURGE_EXPIRED_ENTRIES_RUN_ON_STARTUP, RUN_SCHEDULED_TASKS_ON_STARTUP_DEFAULT
+    # runOnStartup: true
+
+  # reverifyPlanEntitlements:
+    # The cron schedule for the task to re-verify user-claimed plan
+    # entitlements
+    # Env: PLAN_ENTITLEMENTS_REVERIFY_CRON
+    # cron: "0 3 * * *"
+
+    # Whether the task to re-verify user-claimed plan entitlements should run
+    # on startup
+    # Env: PLAN_ENTITLEMENTS_REVERIFY_RUN_ON_STARTUP, RUN_SCHEDULED_TASKS_ON_STARTUP_DEFAULT
+    # runOnStartup: false
+
+# intakeEmails:
+  # Whether intake emails are enabled
+  # Env: INTAKE_EMAILS_IS_ENABLED
+  # isEnabled: false
+
+  # The secret to use when verifying webhooks, should be a random string
+  # between 16 and 128 characters
+  # Env: INTAKE_EMAILS_WEBHOOK_SECRET
+  # Default: (unset)
+  # webhookSecret:
+
+  # The driver to use when generating email addresses for intake emails, value
+  # can be one of: `owlrelay`, `catch-all`.
+  # Env: INTAKE_EMAILS_DRIVER
+  # driver: "catch-all"
+
+  # drivers:
+    # owlrelay:
+      # The API key used to interact with OwlRelay for the intake emails
+      # Env: OWLRELAY_API_KEY
+      # owlrelayApiKey: "change-me"
+
+      # The webhook URL to use when generating email addresses for intake
+      # emails with OwlRelay, if not provided, the webhook will be inferred
+      # from the server URL
+      # Env: OWLRELAY_WEBHOOK_URL
+      # Default: (unset)
+      # webhookUrl:
+
+      # The domain to use when generating email addresses for intake emails
+      # with OwlRelay, if not provided, the OwlRelay will use their default
+      # domain
+      # Env: OWLRELAY_DOMAIN
+      # Default: (unset)
+      # domain:
+
+    # catchAll:
+      # The domain to use when generating email addresses for intake emails
+      # when using the `catch-all` driver
+      # Env: INTAKE_EMAILS_CATCH_ALL_DOMAIN
+      # domain: "papra.local"
+
+  # username:
+    # Whether users can customize intake email usernames
+    # Env: INTAKE_EMAILS_USERNAME_CUSTOMIZATION_IS_ENABLED
+    # canCustomize: false
+
+    # The driver to use when generating email addresses for intake emails,
+    # value can be one of: `random`, `pattern`
+    # Env: INTAKE_EMAILS_USERNAME_DRIVER
+    # driver: "random"
+
+    # drivers:
+      # pattern:
+        # The pattern to use when generating email addresses usernames (before
+        # the @) for intake emails. Available placeholders are: {{user.name}},
+        # {{user.id}}, {{user.email.username}}, {{organization.id}},
+        # {{organization.name}}, {{random.digits}}. Note: the resulting
+        # username will be slugified to remove special characters and spaces.
+        # Env: INTAKE_EMAILS_USERNAME_DRIVER_PATTERN
+        # pattern: "{{user.name}}-{{random.digits}}"
+
+# emails:
+  # The email address to send emails from
+  # Env: EMAILS_FROM_ADDRESS
+  # fromEmail: "Papra <auth@mail.papra.app>"
+
+  # The driver to use when sending emails, value can be one of: `resend`,
+  # `logger`, `smtp`. Using `logger` will not send anything but log them
+  # instead
+  # Env: EMAILS_DRIVER
+  # driverName: "logger"
+
+  # drivers:
+    # resend:
+      # The API key for the Resend email service
+      # Env: RESEND_API_KEY
+      # resendApiKey: ""
+
+    # logger:
+      # When using the logger email driver, the level to log emails at
+      # Env: LOGGER_EMAIL_DRIVER_LOG_LEVEL
+      # level: "info"
+
+    # smtp:
+      # The host of the SMTP server
+      # Env: SMTP_HOST
+      # host: ""
+
+      # The port of the SMTP server
+      # Env: SMTP_PORT
+      # port: 587
+
+      # The user of the SMTP server
+      # Env: SMTP_USER
+      # Default: (unset)
+      # user:
+
+      # The password of the SMTP server
+      # Env: SMTP_PASSWORD
+      # Default: (unset)
+      # password:
+
+      # Whether to use a secure connection to the SMTP server
+      # Env: SMTP_SECURE
+      # secure: false
+
+      # The raw configuration for the nodemailer SMTP client in JSON format
+      # for advanced use cases. If set, this will override all other config
+      # options. See https://nodemailer.com/smtp/ for more details.
+      # Env: SMTP_JSON_CONFIG
+      # Default: (unset)
+      # rawConfig:
+
+# organizations:
+  # The maximum number of organizations a standard user can have
+  # Env: MAX_ORGANIZATION_COUNT_PER_USER
+  # maxOrganizationCount: 10
+
+  # The number of days an invitation to an organization will be valid
+  # Env: ORGANIZATION_INVITATION_EXPIRATION_DELAY_DAYS
+  # invitationExpirationDelayDays: 7
+
+  # The maximum number of invitations a user can send per day
+  # Env: MAX_USER_ORGANIZATIONS_INVITATIONS_PER_DAY
+  # maxUserInvitationsPerDay: 30
+
+  # The number of days before a soft-deleted organization is permanently
+  # purged
+  # Env: ORGANIZATIONS_DELETED_PURGE_DAYS_DELAY
+  # deletedOrganizationsPurgeDaysDelay: 30
+
+# organizationPlans:
+  # Whether the free plan is unlimited, meaning it has no limits on the number
+  # of documents, tags, and organizations, basically always true for
+  # self-hosted instances
+  # Env: IS_FREE_PLAN_UNLIMITED
+  # isFreePlanUnlimited: true
+
+  # The monthly price id of the plus plan (useless for self-hosting)
+  # Env: PLANS_PLUS_PLAN_MONTHLY_PRICE_ID
+  # plusPlanMonthlyPriceId: "change-me"
+
+  # The annual price id of the plus plan (useless for self-hosting)
+  # Env: PLANS_PLUS_PLAN_ANNUAL_PRICE_ID
+  # plusPlanAnnualPriceId: "change-me"
+
+  # The monthly price id of the pro plan (useless for self-hosting)
+  # Env: PLANS_PRO_PLAN_MONTHLY_PRICE_ID
+  # proPlanMonthlyPriceId: "change-me"
+
+  # The annual price id of the pro plan (useless for self-hosting)
+  # Env: PLANS_PRO_PLAN_ANNUAL_PRICE_ID
+  # proPlanAnnualPriceId: "change-me"
+
+# subscriptions:
+  # The API secret key for the Stripe (useless for self-hosting)
+  # Env: STRIPE_API_SECRET_KEY
+  # stripeApiSecretKey: "change-me"
+
+  # The secret for the Stripe webhook (useless for self-hosting)
+  # Env: STRIPE_WEBHOOK_SECRET
+  # Default: (unset)
+  # stripeWebhookSecret:
+
+  # The Stripe coupon ID to apply globally for launch promotions
+  # Env: GLOBAL_COUPON_ID
+  # Default: (unset)
+  # globalCouponId:
+
+# tags:
+  # The maximum number of tags an organization can have
+  # Env: MAX_TAGS_PER_ORGANIZATION
+  # maxTagsPerOrganization: 200
+
+# customProperties:
+  # The maximum number of custom property definitions an organization can have
+  # Env: MAX_CUSTOM_PROPERTIES_PER_ORGANIZATION
+  # maxCustomPropertiesPerOrganization: 100
+
+# documentShareLinks:
+  # The base URL used to generate share links, if not specified it'll use the
+  # application `APP_BASE_URL` and the `CLIENT_BASE_URL` as fallback.
+  # Env: DOCUMENT_SHARE_LINKS_BASE_URL
+  # Default: (unset)
+  # shareLinkBaseUrl:
+
+  # The maximum number of share links a single document can have at the same
+  # time.
+  # Env: DOCUMENT_SHARE_LINKS_MAX_LINKS_PER_DOCUMENT
+  # maxLinksPerDocument: 10
+
+  # The lifetime, in minutes, of the access token issued after a successful
+  # share-link password verification.
+  # Env: DOCUMENT_SHARE_LINKS_ACCESS_TOKEN_TTL_MINUTES
+  # accessTokenTtlMinutes: 15
+
+  # The rate limit applied to share link password verification attempts, to
+  # prevent brute-force attacks, globally scoped. Expected formats matching
+  # /^\d+\/\d*[smh]$/, like "10/h", "10/2h", "2/5m", etc. For example "10/h"
+  # means 10 hits per hour, "10/2h" means 10 hits per 2 hours, "2/5m" means 2
+  # hits per 5 minutes, etc. Units can be seconds (s), minutes (m) or hours
+  # (h).
+  # Env: DOCUMENT_SHARE_LINKS_PASSWORD_VERIFICATION_RATE_LIMIT
+  # passwordVerificationRateLimit: "30/1h"
+
+  # The rate limit applied to document access through share links, globally
+  # scoped. Expected formats matching /^\d+\/\d*[smh]$/, like "10/h", "10/2h",
+  # "2/5m", etc. For example "10/h" means 10 hits per hour, "10/2h" means 10
+  # hits per 2 hours, "2/5m" means 2 hits per 5 minutes, etc. Units can be
+  # seconds (s), minutes (m) or hours (h).
+  # Env: DOCUMENT_SHARE_LINKS_DOCUMENT_ACCESS_RATE_LIMIT
+  # documentAccessRateLimit: "3600/1h"
+
+  # The rate limit applied to file access through share links, globally
+  # scoped. Expected formats matching /^\d+\/\d*[smh]$/, like "10/h", "10/2h",
+  # "2/5m", etc. For example "10/h" means 10 hits per hour, "10/2h" means 10
+  # hits per 2 hours, "2/5m" means 2 hits per 5 minutes, etc. Units can be
+  # seconds (s), minutes (m) or hours (h).
+  # Env: DOCUMENT_SHARE_LINKS_FILE_ACCESS_RATE_LIMIT
+  # fileAccessRateLimit: "600/1h"
+
+# tracking:
+  # posthog:
+    # Whether to enable PostHog
+    # Env: POSTHOG_ENABLED
+    # isEnabled: false
+
+    # The API key for PostHog
+    # Env: POSTHOG_API_KEY
+    # apiKey: "set-me"
+
+    # The host for PostHog
+    # Env: POSTHOG_HOST
+    # host: "https://eu.i.posthog.com"
+
+# webhooks:
+  # If false, the SSRF protection for webhook URLs will be fully disabled.
+  # This is not recommended and should only be used if you understand the
+  # risks and consequences of disabling this protection. Preferably, you
+  # should use the webhookUrlAllowedHostnames (WEBHOOK_URL_ALLOWED_HOSTNAMES)
+  # setting to specify allowed hostnames instead of disabling SSRF protection
+  # entirely.
+  # Env: WEBHOOK_SSRF_PROTECTION_ENABLED
+  # isSsrfProtectionEnabled: true
+
+  # A list of allowed hostnames for webhook URLs that would be considered safe
+  # from SSRF attacks. If not set, all local, private and reserved IP
+  # addresses will be blocked.
+  # Env: WEBHOOK_URL_ALLOWED_HOSTNAMES
+  # webhookUrlAllowedHostnames: []
+
+# kvStore:
+  # The driver to use for the key-value store, value can be one of:
+  # `in-memory`, `libsql`
+  # Env: KV_STORE_DRIVER
+  # driverName: "libsql"
+
+# ai:
+  # Whether AI features are enabled
+  # Env: AI_IS_ENABLED
+  # isEnabled: false
+
+  # Default AI model to use when no specific model is specified, the format is
+  # <adapterId>://<modelName>, e.g. "ollama://llama3.1:8b".
+  # Env: AI_DEFAULT_MODEL
+  # Default: (unset)
+  # defaultModelId:
+
+  # credits:
+    # Whether to enforce AI credit limits and track credit usage. Enable for
+    # metered instances; leave disabled for self-hosting.
+    # Env: AI_CREDITS_IS_ENABLED
+    # isEnabled: false
+
+  # adapters:
+    # anthropic:
+      # Base URL for the Anthropic API.
+      # Env: ANTHROPIC_BASE_URL
+      # Default: (unset)
+      # baseUrl:
+
+      # API key for the Anthropic API.
+      # Env: ANTHROPIC_API_KEY
+      # apiKey: ""
+
+    # openai:
+      # Base URL for the OpenAI API.
+      # Env: OPENAI_BASE_URL
+      # baseUrl: "https://api.openai.com/v1"
+
+      # API key for the OpenAI API.
+      # Env: OPENAI_API_KEY
+      # apiKey: ""
+
+    # mistral:
+      # Base URL for the Mistral API.
+      # Env: MISTRAL_BASE_URL
+      # baseUrl: "https://api.mistral.ai/v1"
+
+      # API key for the Mistral API.
+      # Env: MISTRAL_API_KEY
+      # apiKey: ""
+
+    # deepseek:
+      # Base URL for the DeepSeek API.
+      # Env: DEEPSEEK_BASE_URL
+      # baseUrl: "https://api.deepseek.com/v1"
+
+      # API key for the DeepSeek API.
+      # Env: DEEPSEEK_API_KEY
+      # apiKey: ""
+
+    # openrouter:
+      # Base URL for the OpenRouter API.
+      # Env: OPENROUTER_BASE_URL
+      # baseUrl: "https://openrouter.ai/api/v1"
+
+      # API key for the OpenRouter API.
+      # Env: OPENROUTER_API_KEY
+      # apiKey: ""
+
+    # ollama:
+      # Base URL for the Ollama API.
+      # Env: OLLAMA_BASE_URL
+      # baseUrl: "http://localhost:11434/v1"
+
+      # API key for the Ollama API.
+      # Env: OLLAMA_API_KEY
+      # apiKey: "ollama"
+
+    # lmstudio:
+      # Base URL for the LM Studio API.
+      # Env: LMSTUDIO_BASE_URL
+      # baseUrl: "http://localhost:1234/v1"
+
+      # API key for the LM Studio API.
+      # Env: LMSTUDIO_API_KEY
+      # apiKey: "lm-studio"
+
+    # vllm:
+      # Base URL for the vLLM API.
+      # Env: VLLM_BASE_URL
+      # baseUrl: "http://localhost:8000/v1"
+
+      # API key for the vLLM API.
+      # Env: VLLM_API_KEY
+      # apiKey: "not-needed"
+
+    # cocore:
+      # Base URL for the co/core API.
+      # Env: COCORE_BASE_URL
+      # baseUrl: "https://cocore.dev/api/v1"
+
+      # API key for the co/core API.
+      # Env: COCORE_API_KEY
+      # apiKey: ""
+
+# autoTagging:
+  # Whether AI auto-tagging can be used in the application. Organization needs
+  # to enable it in their settings. Needs to enable global AI features too,
+  # with `AI_IS_ENABLED`.
+  # Env: AUTO_TAGGING_ENABLED
+  # isEnabled: true
+
+  # AI model to use for auto-tagging, the format is <adapterId>://<modelName>,
+  # e.g. "ollama://llama3.1:8b", where the <adapterId> is the id of the
+  # adapter defined in the AI_ADAPTERS env variable.
+  # Env: AUTO_TAGGING_MODEL, AI_DEFAULT_MODEL
+  # Default: (unset)
+  # modelId:
+
+  # The default maximum number of tags that can be assigned by AI
+  # auto-tagging. This can be overridden per organization in the organization
+  # settings.
+  # Env: AUTO_TAGGING_DEFAULT_MAX_TAGS
+  # defaultMaxTags: 5

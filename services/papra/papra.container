@@ -1,0 +1,26 @@
+[Unit]
+Requires=podman-user-wait-remote-fs.service
+After=podman-user-wait-remote-fs.service
+Description=Papra document archiver
+Documentation=https://docs.papra.app/self-hosting/configuration/
+
+[Container]
+Image=ghcr.io/Weissnix4711/papra:latest
+AutoUpdate=registry
+UserNS=keep-id
+# Volumes
+Volume=/var/mnt/apps/data/papra:/app/app-data
+Secret=papra-auth-secret,type=env,target=AUTH_SECRET
+Secret=papra-oidc,type=env,target=AUTH_PROVIDERS_CUSTOMS
+# Reverse proxy
+Network=web.network
+Label="traefik.enable=true"
+Label="traefik.http.routers.papra.rule=Host(`docs.thomasaldrian.net`)"
+Label="traefik.http.routers.papra.middlewares=relaxed@file"
+Label="traefik.http.services.papra.loadbalancer.server.port=1221"
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

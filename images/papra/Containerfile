@@ -1,0 +1,10 @@
+ARG UPSTREAM_VERSION=26.8.0-rootless
+FROM ghcr.io/papra-hq/papra:${UPSTREAM_VERSION}
+
+COPY papra.config.yaml /config/papra.config.yaml
+ENV PAPRA_CONFIG_DIR=/config
+
+LABEL   org.opencontainers.image.title="CubeServices Papra" \
+        org.opencontainers.image.description="Document archiver" \
+        org.opencontainers.image.source="https://git.thomasaldrian.net/thomasj/cube-services" \
+        org.opencontainers.image.authors="Thomas Aldrian <aldrian.thom@proton.me>"
