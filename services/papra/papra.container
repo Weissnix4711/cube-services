@@ -5,7 +5,7 @@ Description=Papra document archiver
 Documentation=https://docs.papra.app/self-hosting/configuration/
 
 [Container]
-Image=ghcr.io/Weissnix4711/papra:latest
+Image=ghcr.io/weissnix4711/papra:latest
 AutoUpdate=registry
 UserNS=keep-id
 # Volumes
